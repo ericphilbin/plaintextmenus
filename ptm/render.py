@@ -54,18 +54,25 @@ def format_price(price, colw):
     return price
 
 
-def _all_prices(section):
-    for item in section['items']:
-        yield item.get('price')
-        for a in item.get('addons', []):
-            yield a.get('price')
+def size_runs(items):
+    """Split items into consecutive runs that share the same @sizes (spec §5.2: positional)."""
+    runs = []
+    for item in items:
+        key = tuple(item.get('sizes') or ())
+        if runs and runs[-1][0] == key:
+            runs[-1][1].append(item)
+        else:
+            runs.append((key, [item]))
+    return runs
 
 
-def column_width(section):
-    widths = [display_width(s) for s in section.get('attrs', {}).get('sizes', [])]
-    for p in _all_prices(section):
-        if isinstance(p, list):
-            widths += [display_width(x) for x in p]
+def column_width(sizes, items):
+    """Widest size label or multi-price value among items that share these sizes."""
+    widths = [display_width(s) for s in sizes]
+    for item in items:
+        for p in [item.get('price')] + [a.get('price') for a in item.get('addons', [])]:
+            if isinstance(p, list):
+                widths += [display_width(x) for x in p]
     return max(widths, default=0)
 
 
@@ -87,20 +94,21 @@ def render_section(section):
         out += [title, '·' * display_width(title)]
     if section.get('description'):
         out.append(wrap(section['description'], indent=''))
-    colw = column_width(section)
-    if attrs.get('sizes'):
-        out.append(pad_left(format_columns(attrs['sizes'], colw), WIDTH))
     default_price = attrs.get('price')
-    for item in section['items']:
-        out.append(entry_line(item, '', colw, default_price))
-        if item.get('description'):
-            out.append(wrap(item['description']))
-        for group in item.get('options', []):
-            out.append('  ' + (group['label'] or 'Choose one') + ':')
-            for choice in group['choices']:
-                out.append(entry_line(choice, '    * ', colw))
-        for addon in item.get('addons', []):
-            out.append(entry_line(addon, '  + ', colw))
+    for sizes, items in size_runs(section['items']):
+        colw = column_width(sizes, items)
+        if sizes:   # size labels go where @sizes was written
+            out.append(pad_left(format_columns(sizes, colw), WIDTH))
+        for item in items:
+            out.append(entry_line(item, '', colw, default_price))
+            if item.get('description'):
+                out.append(wrap(item['description']))
+            for group in item.get('options', []):
+                out.append('  ' + (group['label'] or 'Choose one') + ':')
+                for choice in group['choices']:
+                    out.append(entry_line(choice, '    * ', colw))
+            for addon in item.get('addons', []):
+                out.append(entry_line(addon, '  + ', colw))
     notes = [wrap(n, first='> ', indent='  ') for n in section.get('notes', [])]
     if notes:
         out += [''] + notes

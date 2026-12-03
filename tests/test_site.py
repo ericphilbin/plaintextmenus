@@ -56,6 +56,19 @@ class RenderTests(unittest.TestCase):
         canonical = text('## Coffee\n- Latte ... 5.45\n- Mocha ... 6\n')
         self.assertEqual(typed, canonical)
 
+    def test_sizes_heading_appears_where_written(self):
+        out = text('## Coffee\n- Espresso ... 3.95\n@sizes: 12 oz | 16 oz\n- Latte ... 5.45 | 5.95\n').splitlines()
+        i_esp = next(i for i, l in enumerate(out) if 'Espresso' in l)
+        i_hdr = next(i for i, l in enumerate(out) if '12 oz | 16 oz' in l)
+        i_lat = next(i for i, l in enumerate(out) if 'Latte' in l)
+        self.assertEqual((i_esp + 1, i_hdr + 1), (i_hdr, i_lat))
+
+    def test_sizes_can_change_within_a_section(self):
+        out = text('## Drinks\n@sizes: S | L\n- Soda ... 2 | 3\n@sizes: Glass | Bottle\n- Wine ... 9 | 34\n')
+        self.assertLess(out.index('S | L'), out.index('Soda'))
+        self.assertLess(out.index('Soda'), out.index('Glass | Bottle'))
+        self.assertLess(out.index('Glass | Bottle'), out.index('Wine'))
+
     def test_section_price_inherited(self):
         self.assertIn(' 3', [l for l in text('## Drinks\n@price: 3\n- Coke\n').splitlines() if 'Coke' in l][0])
 
