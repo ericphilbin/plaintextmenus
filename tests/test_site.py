@@ -51,6 +51,11 @@ class RenderTests(unittest.TestCase):
                                       + '## A\n- Toast ... 5\n'))
         self.assertIn('Hours: Mon-Fri 07:00-15:00 · Sat,Sun closed', out)
 
+    def test_dashes_and_ellipsis_render_like_canonical(self):
+        typed = text('## Coffee\n\u2013 Latte \u2026 5.45\n\u2014 Mocha ... 6\n')
+        canonical = text('## Coffee\n- Latte ... 5.45\n- Mocha ... 6\n')
+        self.assertEqual(typed, canonical)
+
     def test_section_price_inherited(self):
         self.assertIn(' 3', [l for l in text('## Drinks\n@price: 3\n- Coke\n').splitlines() if 'Coke' in l][0])
 
