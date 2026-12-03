@@ -2,7 +2,7 @@
 """Build the PlainTextMenus static site from a folder of .menu files.
 
     python3 build.py                              # sample-data -> _site
-    python3 build.py --data ../plaintextmenus-data --out _site
+    python3 build.py --data ../plaintextmenus-data/menus --out _site
     python3 -m http.server -d _site 8000          # preview at http://localhost:8000
 
 Every menu is parsed; any parse error fails the whole build, so a broken
@@ -64,7 +64,7 @@ def write(path, text):
     path.write_text(text, encoding='utf-8')
 
 
-def build(data_dir, out_dir, base, data_repo):
+def build(data_dir, out_dir, base, edit_url):
     menus, errors = load(data_dir)
     if errors:
         print('Build failed — fix these menus:', *errors, sep='\n  ', file=sys.stderr)
@@ -86,8 +86,8 @@ def build(data_dir, out_dir, base, data_repo):
         write(folder / 'menu.txt', text)
         write(folder / 'menu.menu', m['source'])
         write(folder / 'menu.json', json.dumps(m['doc'], indent=2, ensure_ascii=False) + '\n')
-        edit = (f' · <a href="{html.escape(data_repo)}/blob/main/{html.escape(m["rel"])}">Edit on GitHub</a>'
-                if data_repo else '')
+        edit = (f' · <a href="{html.escape(edit_url)}/{html.escape(m["rel"])}">Edit on GitHub</a>'
+                if edit_url else '')
         body = menu_tpl.substitute(base=base, slug=m['slug'], menu=html.escape(text),
                                    location=html.escape(m['location']), edit=edit)
         write(folder / 'index.html', page(m['name'], body))
@@ -108,13 +108,16 @@ def build(data_dir, out_dir, base, data_repo):
             txt.append(f'  {m["name"]}  ({base}/{m["slug"]}/menu.txt)')
         groups.append(f'<section class="group"><h2>{html.escape(loc)}</h2><ul>{"".join(items)}</ul></section>')
         txt.append('')
-    body = template('index.html').substitute(base=base, count=len(menus), groups='\n'.join(groups))
+    if not groups:
+        groups = [f'<p>No menus yet. <a href="{base}/about/">Add the first one</a>.</p>']
+    count = f'{len(menus)} menu' + ('' if len(menus) == 1 else 's')
+    body = template('index.html').substitute(base=base, count=count, groups='\n'.join(groups))
     write(out_dir / 'index.html', page('PlainTextMenus', body))
     write(out_dir / 'index.txt', '\n'.join(txt))
     write(out_dir / 'about' / 'index.html', page('About', template('about.html').substitute(base=base)))
     write(out_dir / '.nojekyll', '')
 
-    print(f'Built {len(menus)} menus into {out_dir}')
+    print(f'Built {len(menus)} menu(s) into {out_dir}')
     return 0
 
 
@@ -123,9 +126,10 @@ def main():
     ap.add_argument('--data', default=ROOT / 'sample-data', type=pathlib.Path, help='folder of .menu files')
     ap.add_argument('--out', default=ROOT / '_site', type=pathlib.Path, help='output folder')
     ap.add_argument('--base', default='', help='URL path prefix, e.g. /plaintextmenus for a GitHub project page')
-    ap.add_argument('--data-repo', default='', help='GitHub URL of the data repo, for "Edit" links')
+    ap.add_argument('--edit-url', default='',
+                    help='URL prefix for "Edit on GitHub" links, e.g. https://github.com/you/plaintextmenus-data/edit/main/menus')
     args = ap.parse_args()
-    sys.exit(build(args.data, args.out, args.base.rstrip('/'), args.data_repo.rstrip('/')))
+    sys.exit(build(args.data, args.out, args.base.rstrip('/'), args.edit_url.rstrip('/')))
 
 
 if __name__ == '__main__':

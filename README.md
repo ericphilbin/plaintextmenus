@@ -66,16 +66,23 @@ The home page lists every menu grouped by city with an instant filter, and `/ind
 
 ## Data
 
-The site builds from `sample-data/` for now. Real menus will live in a separate `plaintextmenus-data` repository under the ODbL, laid out as `<country>/<state>/<city>/<restaurant>.menu`. Point the build at it with:
+Real menus live in the `plaintextmenus-data` repository under the ODbL, laid out as `menus/<country>/<state>/<city>/<restaurant>.menu`. `sample-data/` holds fictional menus for development and tests.
+
+To build locally from the real data:
 
 ```sh
-python3 build.py --data ../plaintextmenus-data --data-repo https://github.com/<you>/plaintextmenus-data
+git clone https://github.com/<you>/plaintextmenus-data ../plaintextmenus-data
+python3 build.py --data ../plaintextmenus-data/menus
 ```
+
+**On GitHub,** the deploy workflow uses the data repo once you tell it where it is: **Settings → Secrets and variables → Actions → Variables → New repository variable**, name `DATA_REPO`, value `<you>/plaintextmenus-data`. Without it, the site builds from `sample-data/`.
+
+The site rebuilds on every push here, every 6 hours, and immediately after each merge to the data repo if that repo's `SITE_DISPATCH_TOKEN` is set up (see its README).
 
 ## Roadmap
 
-- [ ] `plaintextmenus-data` repository and contributor terms
-- [ ] Build from the data repo in CI
+- [x] `plaintextmenus-data` repository and contributor terms
+- [x] Build from the data repo in CI
 - [ ] Replace the vendored parser with the published `menumarkup` package
 - [ ] Web form for submitting menus without GitHub
 - [ ] Search across dishes, not just restaurants

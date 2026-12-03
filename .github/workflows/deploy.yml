@@ -1,12 +1,16 @@
 # Test every push and pull request; publish to GitHub Pages from main.
 # One-time setup: repo Settings → Pages → Source: "GitHub Actions".
+# Menu data: set the repository variable DATA_REPO (e.g. yourname/plaintextmenus-data).
+#            Without it, the site builds from sample-data/.
 name: Build and deploy
 
 on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:
+  workflow_dispatch:      # also triggered by the data repo after each merge
+  schedule:
+    - cron: '23 */6 * * *'  # every 6 hours, in case a data change didn't trigger a build
 
 permissions:
   contents: read
@@ -27,9 +31,28 @@ jobs:
           python-version: '3.12'
       - name: Test
         run: python -m unittest discover tests -v
+
+      - name: Check out menu data
+        if: vars.DATA_REPO != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ vars.DATA_REPO }}
+          path: data
+
       - name: Build site
-        # For a custom domain, set --base ''. For a project page it must match the repo name.
-        run: python build.py --data sample-data --out _site --base "/${{ github.event.repository.name }}"
+        # For a custom domain, set BASE to ''. For a project page it must match the repo name.
+        env:
+          BASE: /${{ github.event.repository.name }}
+          DATA_REPO: ${{ vars.DATA_REPO }}
+        run: |
+          if [ -n "$DATA_REPO" ]; then
+            python build.py --data data/menus --out _site --base "$BASE" \
+              --edit-url "https://github.com/$DATA_REPO/edit/main/menus"
+          else
+            echo "DATA_REPO not set; building from sample-data/"
+            python build.py --data sample-data --out _site --base "$BASE"
+          fi
+
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
