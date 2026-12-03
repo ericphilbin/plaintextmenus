@@ -39,11 +39,18 @@ def wrap(text, indent='  ', first=None, width=WIDTH):
                          subsequent_indent=indent, break_on_hyphens=False)
 
 
+COLUMN_SEP = ' | '   # spec §7.1: multi-prices are shown with a pipe between them
+
+
+def format_columns(values, colw):
+    return COLUMN_SEP.join(pad_left(v, colw) for v in values)
+
+
 def format_price(price, colw):
     if price is None:
         return ''
     if isinstance(price, list):
-        return '  '.join(pad_left(p, colw) for p in price)
+        return format_columns(price, colw)
     return price
 
 
@@ -82,7 +89,7 @@ def render_section(section):
         out.append(wrap(section['description'], indent=''))
     colw = column_width(section)
     if attrs.get('sizes'):
-        out.append(pad_left('  '.join(pad_left(s, colw) for s in attrs['sizes']), WIDTH))
+        out.append(pad_left(format_columns(attrs['sizes'], colw), WIDTH))
     default_price = attrs.get('price')
     for item in section['items']:
         out.append(entry_line(item, '', colw, default_price))
@@ -100,12 +107,21 @@ def render_section(section):
     return '\n'.join(out)
 
 
+def format_hours(hours):
+    """'Mon-Fri 11:00-15:00; Sat,Sun 09:00-14:00' -> 'Mon-Fri 11:00-15:00 · Sat,Sun 09:00-14:00'"""
+    if hours == 'varies':
+        return 'Varies'
+    return ' · '.join(w.strip() for w in hours.split(';'))
+
+
 def render_header(doc):
     meta = doc['meta']
     out = [meta.get('name', 'Untitled').upper()]
     line1 = ' · '.join(x for x in (meta.get('cuisine'), meta.get('address')) if x)
     line2 = ' · '.join(x for x in (meta.get('phone'), meta.get('website')) if x)
     out += [wrap(x, indent='') for x in (line1, line2) if x]
+    if meta.get('hours'):
+        out.append(wrap('Hours: ' + format_hours(meta['hours']), indent='       ', first=''))
     for note in doc.get('notes', []):
         out += ['', wrap(note, first='> ', indent='  ')]
     return '\n'.join(out)
@@ -118,7 +134,7 @@ def render(doc):
         attrs = menu.get('attrs', {})
         if menu.get('title'):
             blocks.append('\n'.join(['=' * WIDTH,
-                                     spread(menu['title'].upper(), attrs.get('hours', '')),
+                                     spread(menu['title'].upper(), format_hours(attrs['hours']) if attrs.get('hours') else ''),
                                      '=' * WIDTH]))
         if menu.get('description'):
             blocks.append(wrap(menu['description'], indent=''))

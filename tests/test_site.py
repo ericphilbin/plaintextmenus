@@ -11,7 +11,7 @@ import build  # noqa: E402
 from ptm import menumarkup  # noqa: E402
 from ptm.render import WIDTH, display_width, render  # noqa: E402
 
-HEAD = '@menumarkup: 0.1\n@name: Test Diner\n\n'
+HEAD = '@menumarkup: 0.1\n@name: Test Diner\n@hours: Daily 08:00-16:00\n\n'
 
 
 def text(src):
@@ -36,6 +36,20 @@ class RenderTests(unittest.TestCase):
         ends = {len(r) for r in rows}
         self.assertEqual(ends, {WIDTH})
         self.assertEqual(rows[1].rindex('4'), rows[0].index('Small') + len('Small') - 1)
+
+    def test_multi_prices_shown_with_pipes(self):
+        out = text('## Coffee\n@sizes: Small | Large\n- Latte ... 4 | 5.50\n').splitlines()
+        header = [l for l in out if 'Small' in l][0]
+        row = [l for l in out if 'Latte' in l][0]
+        self.assertTrue(header.endswith('Small | Large'))
+        self.assertTrue(row.endswith('    4 |  5.50'))
+        self.assertEqual(header.index('|'), row.index('|'))
+
+    def test_restaurant_hours_in_header(self):
+        self.assertIn('Hours: Daily 08:00-16:00', text('## A\n- Toast ... 5\n'))
+        out = render(menumarkup.parse(HEAD.replace('Daily 08:00-16:00', 'Mon-Fri 07:00-15:00; Sat,Sun closed')
+                                      + '## A\n- Toast ... 5\n'))
+        self.assertIn('Hours: Mon-Fri 07:00-15:00 · Sat,Sun closed', out)
 
     def test_section_price_inherited(self):
         self.assertIn(' 3', [l for l in text('## Drinks\n@price: 3\n- Coke\n').splitlines() if 'Coke' in l][0])
@@ -77,9 +91,11 @@ class BuildTests(unittest.TestCase):
             data = pathlib.Path(tmp) / 'data' / 'us' / 'ca' / 'x'
             data.mkdir(parents=True)
             (data / 'evil.menu').write_text(
-                '@menumarkup: 0.1\n@name: <script>alert(1)</script>\n\n## A\n- <b>Bold</b> ... 1\n', encoding='utf-8')
+                '@menumarkup: 0.1\n@name: <script>alert(1)</script>\n@hours: Daily 08:00-16:00\n\n'
+                '## A\n- <b>Bold</b> ... 1\n', encoding='utf-8')
             out = pathlib.Path(tmp) / 'site'
-            build.build(pathlib.Path(tmp) / 'data', out, '', '')
+            self.assertEqual(build.build(pathlib.Path(tmp) / 'data', out, '', ''), 0)
+            self.assertTrue(list(out.rglob('evil/index.html')))
             for f in out.rglob('*.html'):
                 self.assertNotIn('<script>alert', f.read_text(encoding='utf-8'))
                 self.assertNotIn('<b>Bold', f.read_text(encoding='utf-8'))

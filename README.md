@@ -8,12 +8,13 @@ Menus are written in [MenuMarkup](https://github.com/menumarkup/menumarkup), an 
 PIZZA
 ----------------------------------------------------------------
 Wood-fired, 900°F. Gluten-free crust available.
-                                                        10"  14"
-Margherita [v] ........................................  14   19
+                                                       10" | 14"
+Margherita [v] .......................................  14 |  19
   San Marzano tomato, fior di latte, basil.
-Diavola [spicy:2] .....................................  16   22
+Diavola [spicy:2] ....................................  16 |  22
   Soppressata, chili oil, honey.
-  + Extra cheese ......................................   2    3
+  + Extra cheese .....................................   2 |   3
+  + Gluten-free crust [gf] ...........................   3 |   4
 ```
 
 ## Quick start
