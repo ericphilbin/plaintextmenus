@@ -1,0 +1,79 @@
+@menumarkup: 0.1
+@name: Luigi's Trattoria
+@address: 123 Sutter St, Folsom, CA 95630
+@phone: +1 916-555-0100
+@website: https://luigis.example
+@cuisine: Italian
+@currency: USD
+@updated: 2026-12-01
+@source: photo of in-store menu
+
+// Crowd-sourced. Prices last verified 2026-12-01.
+
+> Parties of 8 or more: 18% gratuity added.
+
+# Lunch
+@hours: Mon-Fri 11:00-15:00
+
+## Antipasti
+
+- Bruschetta ... 9.50 [v]
+  Grilled bread, heirloom tomato, basil, garlic.
+- Calamari Fritti ... 14
+  Lightly fried, lemon aioli.
+  + Spicy marinara ... 1.50
+- Burrata ... MP [v, gf]
+  Ask your server about today's preparation.
+
+## Pizza
+Wood-fired, 900°F. Gluten-free crust available.
+@sizes: 10" | 14"
+
+- Margherita ... 14 | 19 [v]
+  San Marzano tomato, fior di latte, basil.
+- Diavola ... 16 | 22 [spicy:2]
+  Soppressata, chili oil, honey.
+  + Extra cheese ... 2 | 3
+  + Gluten-free crust ... 3 | 4 [gf]
+
+## Panini
+Served with a side.
+
+- Chicken Pesto ... 15
+  Choose a side:
+  * House salad
+  * Fries
+  * Minestrone ... +2
+- Meatball ... 15
+
+# Dinner
+@hours: Daily 17:00-22:00
+
+## Pasta
+
+- Cacio e Pepe ... 19 [v]
+- Linguine alle Vongole ... 26 [shellfish]
+- Lasagna della Nonna ... 24
+  Seven layers, beef & pork ragù.
+
+## Secondi
+
+- Bistecca alla Fiorentina ... 42+
+  Priced by weight, 16 oz minimum.
+
+# Drinks
+
+## Wine
+@sizes: Glass | Bottle
+
+- House Red ... 11 | 40
+- Prosecco ... 12 | 44
+
+## Soft Drinks
+@price: 4
+
+- San Pellegrino
+- Coke
+- Iced Tea
+
+> Consuming raw or undercooked meats may increase your risk of foodborne illness.

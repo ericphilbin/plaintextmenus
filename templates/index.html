@@ -1,0 +1,24 @@
+<h1>Restaurant menus, in plain text.</h1>
+<p class="lede">No PDFs, no photos, no pop-ups. $count menus so far, written by people who've eaten there.</p>
+<input id="filter" type="search" placeholder="Filter by name, cuisine or city…" aria-label="Filter menus" autocomplete="off">
+<div id="groups">
+$groups
+</div>
+<p id="none" hidden>No menus match.</p>
+<p class="formats"><a href="$base/index.txt">This list as plain text</a></p>
+<script>
+const box = document.getElementById('filter');
+box.addEventListener('input', () => {
+  const q = box.value.trim().toLowerCase();
+  let shown = 0;
+  document.querySelectorAll('.group').forEach(g => {
+    let n = 0;
+    g.querySelectorAll('li').forEach(li => {
+      const hit = li.dataset.search.includes(q);
+      li.hidden = !hit; n += hit;
+    });
+    g.hidden = n === 0; shown += n;
+  });
+  document.getElementById('none').hidden = shown > 0;
+});
+</script>

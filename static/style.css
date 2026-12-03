@@ -1,0 +1,57 @@
+:root {
+  --fg: #1d1b18;
+  --muted: #6b665e;
+  --bg: #fbfaf7;
+  --line: #e4e0d8;
+  --link: #8a3b12;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #ebe7df; --muted: #a39d92; --bg: #171614; --line: #2f2c28; --link: #f0a36f; }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding: 1.5rem 1rem 3rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 var(--mono);
+}
+a { color: var(--link); }
+header.site, footer.site { display: flex; gap: 1rem; justify-content: space-between; align-items: baseline; }
+header.site { border-bottom: 1px solid var(--line); padding-bottom: .75rem; margin-bottom: 2rem; }
+.brand { font-weight: 700; text-decoration: none; color: var(--fg); }
+footer.site { display: block; border-top: 1px solid var(--line); margin-top: 3rem; padding-top: .75rem; color: var(--muted); font-size: .8rem; }
+h1 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 .5rem; }
+h2 { font-size: 1rem; margin: 1.75rem 0 .5rem; text-transform: uppercase; letter-spacing: .04em; }
+.lede, .crumbs, .formats, .cuisine { color: var(--muted); }
+.crumbs, .formats { font-size: .85rem; }
+.cuisine { font-size: .85rem; margin-left: .5rem; }
+ul { list-style: none; padding: 0; margin: 0; }
+li { padding: .2rem 0; }
+#filter {
+  width: 100%;
+  margin: 1rem 0 .5rem;
+  padding: .6rem .75rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+pre.menu {
+  font: 14px/1.45 var(--mono);
+  overflow-x: auto;
+  padding: 1.25rem 0;
+  margin: 0;
+  white-space: pre;
+}
+/* Menus are 64 columns wide; shrink the type on narrow phones so lines don't wrap. */
+@media (max-width: 34rem) {
+  pre.menu { font-size: min(14px, 2.35vw); }
+}
+@media print {
+  header.site, .formats, .crumbs, footer.site { display: none; }
+  body { max-width: none; padding: 0; }
+}

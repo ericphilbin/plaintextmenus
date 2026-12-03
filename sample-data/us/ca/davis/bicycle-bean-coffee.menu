@@ -1,0 +1,38 @@
+@menumarkup: 0.1
+@name: Bicycle Bean Coffee
+@cuisine: Coffee, Bakery
+@address: 400 2nd St, Davis, CA 95616
+@website: https://bicyclebean.example
+@currency: USD
+@updated: 2026-12-02
+@source: sample
+
+# All Day
+@hours: Daily 06:30-15:00
+
+## Espresso
+@sizes: 12 oz | 16 oz | 20 oz
+
+- Drip Coffee ... 3 | 3.50 | 4
+- Latte ... 4.75 | 5.50 | 6.25
+  Oat, almond or whole milk.
+  + Extra shot ... 1 | 1 | 1
+  + Vanilla or caramel syrup ... 0.75 | 0.75 | 0.75
+- Cortado ... 4.25
+- Matcha Latte ... 5.25 | 6 | 6.75 [v]
+
+## Pastries
+Baked in-house every morning.
+
+- Butter Croissant ... 4 [v]
+- Morning Bun ... 4.50 [v, popular]
+- Gluten-Free Banana Bread ... 4.25 [gf, df]
+- Seasonal Galette ... MP [seasonal]
+
+### Toast
+
+- Avocado Toast ... 9 [vg]
+  Sourdough, chili flake, lemon.
+  + Soft-boiled egg ... 2
+- Ricotta & Honey Toast ... 8 [v, nuts]
+  Pistachio, local honey.

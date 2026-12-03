@@ -1,0 +1,43 @@
+@menumarkup: 0.1
+@name: El Camión Dorado
+@cuisine: Mexican, Food truck
+@phone: +1 916-555-0142
+@currency: USD
+@updated: 2026-11-30
+@source: sample
+@x-location: Parked at 16th & J St weekdays; check Instagram for weekends
+
+> Cash and cards accepted. Salsa bar at the window.
+
+## Tacos
+Corn tortillas, onion, cilantro. Flour tortilla +0.50.
+@price: 3.50
+
+- Al Pastor
+- Carne Asada
+- Pollo
+- Lengua ... 4.25
+- Hongos [vg]
+
+## Platos
+Served with rice and beans.
+
+- Burrito ... 13
+  Choose a filling:
+  * Al pastor
+  * Carne asada
+  * Pollo
+  * Lengua ... +1
+  * Hongos [vg]
+  + Guacamole ... 1.50
+  + Sour cream ... 0.75
+- Quesadilla ... 11 [v]
+  Monterey jack, rajas.
+  + Add meat ... 3
+
+## Bebidas
+@sizes: 16 oz | 32 oz
+
+- Horchata ... 4 | 6
+- Agua de Jamaica ... 4 | 6
+- Mexican Coke ... 3.50
