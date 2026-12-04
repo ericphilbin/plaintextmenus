@@ -47,9 +47,9 @@ class RenderTests(unittest.TestCase):
 
     def test_restaurant_hours_in_header(self):
         self.assertIn('Hours: Daily 08:00-16:00', text('## A\n- Toast ... 5\n'))
-        out = render(menumarkup.parse(HEAD.replace('Daily 08:00-16:00', 'Mon-Fri 07:00-15:00; Sat,Sun closed')
+        out = render(menumarkup.parse(HEAD.replace('Daily 08:00-16:00', 'Mo-Fr 07:00-15:00; Sa,Su closed')
                                       + '## A\n- Toast ... 5\n'))
-        self.assertIn('Hours: Mon-Fri 07:00-15:00 · Sat,Sun closed', out)
+        self.assertIn('Hours: Mo-Fr 07:00-15:00 · Sa,Su closed', out)
 
     def test_dashes_and_ellipsis_render_like_canonical(self):
         typed = text('## Coffee\n\u2013 Latte \u2026 5.45\n\u2014 Mocha ... 6\n')

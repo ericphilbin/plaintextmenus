@@ -116,7 +116,7 @@ def render_section(section):
 
 
 def format_hours(hours):
-    """'Mon-Fri 11:00-15:00; Sat,Sun 09:00-14:00' -> 'Mon-Fri 11:00-15:00 · Sat,Sun 09:00-14:00'"""
+    """'Mo-Fr 11:00-15:00; Sa,Su 09:00-14:00' -> 'Mo-Fr 11:00-15:00 · Sa,Su 09:00-14:00'"""
     if hours == 'varies':
         return 'Varies'
     return ' · '.join(w.strip() for w in hours.split(';'))

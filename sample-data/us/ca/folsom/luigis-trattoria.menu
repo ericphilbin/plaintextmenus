@@ -1,6 +1,6 @@
 @menumarkup: 0.1
 @name: Luigi's Trattoria
-@hours: Mon-Fri 11:00-22:00; Sat,Sun 17:00-22:00
+@hours: Mo-Fr 11:00-22:00; Sa,Su 17:00-22:00
 @address: 123 Sutter St, Folsom, CA 95630
 @phone: +1 916-555-0100
 @website: https://luigis.example
@@ -14,7 +14,7 @@
 > Parties of 8 or more: 18% gratuity added.
 
 # Lunch
-@hours: Mon-Fri 11:00-15:00
+@hours: Mo-Fr 11:00-15:00
 
 ## Antipasti
 
